@@ -4,9 +4,17 @@
 
 原生 HTML、CSS、JavaScript 静态站点，无前端框架、无第三方运行时依赖。
 
-## 当前下载方式（2026-11-18）
+## 当前下载方式（2026-11-29）
 
-用户已取消独立下载页和导航中的「下载」。首页所有下载入口直接前往 `https://gitcode.com/cgq2100/norioWork/releases/latest`。顶部右侧、首屏、系统提示、底部与功能详情中的入口使用同一公开地址，无需JavaScript，也不写死版本。旧 `/download`、`/download/`、`/download.html` 通过302跳转兼容；本地服务与生产 `_redirects` 使用相同规则。下文2026-11-17的下载页设计章节仅为历史记录。
+首页首屏和底部分别提供Windows x64、Mac Apple芯片ARM64、Mac Intel x64三种原生直链。「立即下载」自动匹配操作系统与芯片；无法确认Mac芯片或不支持的设备引导到本页版本选择区，不弹窗、不猜测错误包。独立下载页仍已取消。下文11月17日和18日的GitCode下载方式均为历史记录。
+
+安装包URL与识别逻辑集中在 `assets/platform-downloads.js`。HTML中的六个直链提供无脚本回退；更新域名或文件名时需同步模块和HTML，`npm test`会检查两者一致。模块使用系统信息、Client Hints和明确的Mac GPU标识；MacIntel/Intel UA文本及泛化Apple GPU不作为芯片确认依据。信息被隐藏时保留手选。浏览器模块由构建添加内容哈希，不恢复之前的能力弹层脚本。
+
+- Windows：`https://cnd.norio.top/norio-work/norioWork-windows-x64-setup.exe`
+- Mac Apple芯片：`https://cnd.norio.top/norio-work/norioWork-macos-arm64.dmg`
+- Mac Intel：`https://cnd.norio.top/norio-work/norioWork-macos-x64.dmg`
+
+执行 `npm test` 验证平台识别与链接一致性。9项场景覆盖Windows、Mac两架构、浏览器限制、超时、移动设备与Linux。最新视觉和浏览器验证见根目录 `design-qa.md`。
 
 ## 页面与内容
 
@@ -18,7 +26,7 @@
 
 当前首页以用户 2026-11-17 新增内容的图片为视觉基准，参考存于 `docs/design-evidence/extended-home-reference.png`。采用蓝白配色和紧凑布局，后续按用户反馈增大下半页高度与留白，1024px 宽时整页约2112px高；平板与手机调整为上下主视觉、两列场景和三列或两列能力。之前的 Octop 与暖色方案仅保留历史记录。
 
-首页加载 `assets/home.css`，不再加载运行时JavaScript；独立下载页及其CSS、脚本已移除，原实现存于内部 `docs/design-evidence/retired-download/`，其他内页保留已有样式。构建为新旧页面使用的 CSS 和 JavaScript 生成内容哈希，避免更新后使用旧代码。七张原创宣传与场景配图位于 `assets/campaign/`，完整提示词、模式与原图路径见 `docs/design-evidence/blue-home-assets.md`。图标沿用既有产品资产与 Lucide，照片和插画为 AI 功能示意，实际识别、生成与编辑在客户端完成。
+首页加载 `assets/home.css` 与平台匹配模块 `assets/platform-downloads.js`；独立下载页及其CSS、脚本已移除，原实现存于内部 `docs/design-evidence/retired-download/`，其他内页保留已有样式。构建为新旧页面使用的 CSS 和 JavaScript 生成内容哈希，避免更新后使用旧代码。七张原创宣传与场景配图位于 `assets/campaign/`，完整提示词、模式与原图路径见 `docs/design-evidence/blue-home-assets.md`。图标沿用既有产品资产与 Lucide，照片和插画为 AI 功能示意，实际识别、生成与编辑在客户端完成。
 
 新增四个人群角色位于 `assets/campaign/audience-*.webp`，完整提示词、生成模式与原始路径见 `docs/design-evidence/extended-home-assets.md`。首页所有可点击的下载和系统入口均直达GitCode最新正式版。macOS 尚未发布，首页与下载页明确显示待发布。
 
@@ -161,3 +169,7 @@ npm run deploy
 ## 核心能力卡片取消点击（2026-11-18）
 
 六张核心能力卡片改为静态article，移除点击、箭头、手型光标与悬停浮动。至此首页所有功能介绍区都为静态展示，详情dialog及其脚本、CSS一并移除。原脚本保存在内部证据 `retired-capability-details.js`，不进入站点构建；原生FAQ仍可展开。验证截图 `docs/design-evidence/static-core-cards.jpg`。
+
+## norioOffice 文档入口（2026-11-29）
+
+首页主导航在「首页」右侧新增norioOffice，链接 `https://docs.norio.top/`，使用target="_blank"及rel="noopener noreferrer"在新窗口/标签页打开。已实际点击验证新标签标题「编辑器文档 · Norio Office」，原首页保留；320px导航无横向溢出。

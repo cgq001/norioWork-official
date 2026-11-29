@@ -1,59 +1,54 @@
-# 首页整体卡片加高验收
+# 三平台下载入口与自动识别验收
 
 final result: passed
 
-日期：2026-11-18
+日期：2026-11-29
 
-## 目标与证据
+## 需求、范围与证据
 
-用户标注 `docs/design-evidence/taller-home-user-markup.png` 要求整个页面的方块适当加高。此次包含首屏、六项能力快捷栏、四场景、功能、优势、人群、系统下载卡和FAQ，延续既有品牌与内容。
+用户提供三个稳定安装包地址，要求将首屏及底部的两个系统入口改为Windows x64、Mac Apple芯片ARM64和Mac Intel x64，所有「立即下载」自动匹配。来源为 `platform-downloads-reference-hero.png` 与 `platform-downloads-reference-footer.png`，本轮仅重排标注区域，不复制整个参考页面。
 
-同一1280×720 CSS视口、页面默认状态、无弹层：调整前 `taller-home-before.jpg`（1280×2073全页），调整后 `taller-home-after.jpg`（1280×2509全页），密度约1 CSS像素对应1截图像素。页面加长是本次目标，不缩放两图高度。原像素并排证据 `taller-home-comparison.jpg` 已打开检查。首屏局部 `taller-home-top.jpg`，手机390×844局部 `taller-home-mobile.jpg`。实际高度数据见 `taller-home-metrics.json`，浏览器亚像素舍入使页面高度约2510px。
+实际浏览器：`http://localhost:3000/`。桌面视口1280×720；`platform-downloads-hero.jpg` 和 `platform-downloads-footer.jpg`均为1280×720原生截图，无设备边框或密度缩放。手机390×844证据为 `platform-downloads-mobile-hero.jpg` 和 `platform-downloads-mobile-footer.jpg`。`platform-downloads-preview.jpg`将两处实际桌面区域原尺寸裁剪组合，已保留上下文，无模拟UI。
 
-## 高度调整与五项检查
+## 视觉检查与修正
 
-| 区域 | 原高度 | 新高度（1280px宽） |
-| --- | ---: | ---: |
-| 首屏 | 360px | 450px |
-| 能力快捷栏 | 56px | 80px |
-| 场景卡片 | 258px | 307px |
-| 功能卡片 | 126px | 158px |
-| 优势卡片 | 126px | 160px |
-| 人群卡片 | 136px | 172px |
-| 下载区 | 176px | 216px |
-| 系统下载卡片 | 66px | 82px |
-| FAQ | 66px | 82px |
+- 延续蓝白背景、既有字体和54px页头。首屏三个紧凑双行入口、底部三张较大下载卡片；使用既有Font Awesome系统品牌图标，不新增图片。
+- 当前设备对应的入口显示浅蓝边框，并有可读的匹配说明。各平台名称、架构、文件格式清晰，Mac附「关于本机」提示。
+- 初稿底部Mac完整名称过长；浏览器截图检查后缩短为「Mac · Apple」「Mac · Intel」，副文案显示ARM64/x64与DMG。修正后逐一检查文本容器没有溢出。
+- 字体与行高沿用同一系统层级；内边距和圆角保持现有风格；没有图标拉伸或未加载图片。
+- 320、390、768、1024、1280px下无全页横向溢出，六个手动入口及文字容器均未水平越界。
+- 功能介绍仍为静态卡片，没有恢复弹层；只新增平台匹配增强脚本。
 
-1. **字体**：保持原系统字体、标题层级与大部分字号。场景标题与正文略增字号和行高，利用增加的高度改善阅读；文字自然换行，无截断。
-2. **间距**：各卡片增加上下内边距，区块标题、网格与首屏内容同步留白；没有仅拉长外框而把内容贴在上边。页头仍54px，未再次改动导航尺寸。
-3. **颜色**：蓝白背景、蓝色按钮、卡片边框与阴影保持既有样式。
-4. **图片**：主视觉保持比例并略放大居中，人群图片略放大。场景图片仍按16:9裁剪，没有纵向拉伸。页面现有素材清晰、无新增占位图。
-5. **文案**：内容未改；下载仍直达GitCode最新版，不恢复独立下载页。
+## 交互与下载验证
 
-没有剩余可行动的P0/P1/P2问题。此次为尺寸与留白微调，不新增视觉方案或素材。
+- 首屏与底部各三个原生HTTPS安装包链接，无JavaScript仍可手动下载。三处「立即下载」通过同一模块匹配设备。
+- 当前Windows浏览器中三处自动按钮实际href均为用户提供的Windows x64 EXE，并高亮Windows入口。
+- 识别依据为系统信息、可用的UA Client Hints架构；Mac架构不明确时可读取本地明确GPU标识。不会将MacIntel或UA中的Intel Mac OS X直接当作Intel芯片证据。
+- 若Mac架构仍无法确认，跳转本页手动版本选择，不猜测错误安装包；iPhone/iPad/Android/Linux也引导选择已有桌面安装包，不错配Windows。
+- 架构提示最多等待500ms，提前点击会等待检测结果再导航；所有识别仅本地执行，不请求远端识别服务、不上传设备信息。
+- 对三个安装包做HEAD请求，全部返回HTTP200，类型分别为Apple磁盘镜像/Windows可执行下载；未下载或执行安装包。
+- 当前实际浏览器控制台无错误或警告。Mac分支通过模拟系统信息的自动化测试验证，未声称在实体Mac上实测。
 
-## 验证
+## 检查
 
-- 320、390、768、1024、1280px无全页横向溢出；能力条、场景、功能、优势、人群、系统选项和FAQ无局部水平溢出。
-- 390px手机和1024px首屏已实际查看；上下结构、标题换行、加高卡片均正常。
-- 浏览器核验所有8个下载/系统入口仍直接指向 `https://gitcode.com/cgq2100/norioWork/releases/latest`。
-- `npm run check`、`npm run build`、`git diff --check`通过；预览保持运行，未部署。
+`npm test`共9项通过，覆盖Windows浏览器品牌、Mac ARM/x86 hints、Safari/Firefox回退、权限拒绝、检测超时、信息隐藏、移动设备/iPad/Linux，以及两处六个精确URL。`npm run check`、`npm run build`、`git diff --check`通过。
 
-## 实施清单
+生产HTML正确加载带内容哈希的 `platform-downloads.js`；没有恢复独立下载页。公开资源和锚点检查通过。本地服务保留，未部署。
 
-- [x] 全页各类卡片、首屏与快捷栏加高。
-- [x] 同步内边距、行高与区块留白。
-- [x] 手机和平板断点检查，无溢出。
-- [x] 前后实际截图比较与构建校验。
+## 安装包地址
 
-## 后续交互修正：红框卡片静态展示（2026-11-18）
+- Windows x64：`https://cnd.norio.top/norio-work/norioWork-windows-x64-setup.exe`
+- Mac Apple芯片：`https://cnd.norio.top/norio-work/norioWork-macos-arm64.dmg`
+- Mac Intel：`https://cnd.norio.top/norio-work/norioWork-macos-x64.dmg`
 
-来源 `docs/design-evidence/static-home-cards-user-markup.png`。六项能力栏改为静态列表项，四张场景卡片改为article；移除按钮、data-capability、aria-haspopup及悬停反馈。布局、卡片高度、文字和图片保留。范围仅用户标出的区域，下方六项核心能力详情保留。
+## 浏览器能力依据
 
-浏览器实际点击能力栏与场景卡片后，dialog均为关闭状态；标注区域交互按钮及data-capability数量为0，六个静态列表项和四个article均可见，光标为default，无横向溢出。实际截图 `docs/design-evidence/static-home-cards.jpg` 已查看。`npm run check`、`npm run build`、`git diff --check`通过。此为语义及交互调整，无新增素材；final result仍为passed。
+- https://developer.mozilla.org/en-US/docs/Web/API/NavigatorUAData/getHighEntropyValues
+- https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info
+- https://developer.chrome.com/docs/privacy-security/user-agent-client-hints
 
-## 后续交互修正：核心能力也静态展示（2026-11-18）
+剩余限制：浏览器可以隐藏CPU/GPU信息，无法保证所有Mac浏览器均自动判断芯片。因此始终保留三种手动入口，不使用未经验证的猜测下载。
 
-用户补充来源 `docs/design-evidence/static-core-cards-user-markup.png`。六张核心能力卡片也改为静态article，右侧箭头和悬停反馈移除；首页已无data-capability或dialog，删除不再使用的home.js和详情样式。
+## 导航增补：norioOffice（2026-11-29）
 
-浏览器实际点击第一张卡片后，页面无弹层；静态article数量6、dialog/触发属性/箭头数量均0，光标default。原158px卡片高度和三列两行布局正常，横向不溢出；截图 `docs/design-evidence/static-core-cards.jpg`已查看。`npm run check`、`npm run build`、`git diff --check`通过。final result保持passed。
+首页旁新增norioOffice原生链接，target=_blank，rel=noopener noreferrer。实际点击后新增独立标签 `https://docs.norio.top/`（标题「编辑器文档 · Norio Office」），原首页未跳走；测试标签已关闭，首页预览保留。320px测量导航及页面无水平溢出。证据 `docs/design-evidence/noriooffice-nav-header.jpg`。`npm run check`、`npm run build`、`git diff --check`通过。final result保持passed。
