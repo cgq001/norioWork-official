@@ -52,3 +52,9 @@ final result: passed
 ## 导航增补：norioOffice（2026-11-29）
 
 首页旁新增norioOffice原生链接，target=_blank，rel=noopener noreferrer。实际点击后新增独立标签 `https://docs.norio.top/`（标题「编辑器文档 · Norio Office」），原首页未跳走；测试标签已关闭，首页预览保留。320px测量导航及页面无水平溢出。证据 `docs/design-evidence/noriooffice-nav-header.jpg`。`npm run check`、`npm run build`、`git diff --check`通过。final result保持passed。
+
+## 页脚增高与联系作者（2026-11-29）
+
+用户来源 `docs/design-evidence/footer-contact-user-markup.png`。将原46px单行页脚改为约179px双层页脚，品牌/产品说明与作者联系方式并列，版权和标语独立下层；手机改为纵排。复用实际品牌图标，没有新增素材。桌面主品牌19px、邮箱15px，延续蓝白背景与细边框。
+
+实机1280×720截图 `footer-contact-desktop.jpg`、320×844截图 `footer-contact-mobile.jpg`已查看；手机页脚约294px，整页、页脚容器与邮箱均无横向溢出。邮箱href核验为 `mailto:norio-office@foxmail.com`，没有触发邮件客户端或发送邮件。`npm run check`、`npm run build`、`git diff --check`通过。final result保持passed。本地服务已启动并保留，未部署。

@@ -173,3 +173,7 @@ npm run deploy
 ## norioOffice 文档入口（2026-11-29）
 
 首页主导航在「首页」右侧新增norioOffice，链接 `https://docs.norio.top/`，使用target="_blank"及rel="noopener noreferrer"在新窗口/标签页打开。已实际点击验证新标签标题「编辑器文档 · Norio Office」，原首页保留；320px导航无横向溢出。
+
+## 页脚品牌与联系作者（2026-11-29）
+
+首页页脚改为更高的双层布局：上方品牌标识与作者邮箱并列，下方分隔版权与标语。桌面高度约179px，手机纵排约294px。联系作者使用原生 `mailto:norio-office@foxmail.com` 链接；不自动打开或发送邮件。旧页脚覆盖规则已清理，当前样式统一位于home.css末尾。桌面与320px检查无溢出，截图以 `footer-contact-` 命名。
